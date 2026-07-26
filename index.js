@@ -1,5 +1,4 @@
 require("dotenv").config();
-const path = require("path");
 const express = require("express");
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 const cors = require("cors");
@@ -9,8 +8,7 @@ var admin = require("firebase-admin");
 app.use(express.json());
 app.use(cors());
 
-const serviceAccountPath = path.resolve(process.env.FB_SERVICE_KEY_PATH);
-const serviceAccount = require(serviceAccountPath);
+const serviceAccount = JSON.parse(process.env.FB_SERVICE_ACCOUNT);
 
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount),
@@ -374,6 +372,10 @@ app.get("/", (req, res) => {
   }
 });
 
-app.listen(port, () => {
-  console.log(`Express app listening on port ${port}`);
-});
+module.exports = app;
+
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`Express app listening on port ${port}`);
+  });
+}
